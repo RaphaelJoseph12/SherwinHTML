@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Website</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div id="app-container">
+    <div class="intro-screen" id="introScreen" onclick="startAnimation()" style="cursor: pointer;">
+      <div class="intro-content">
+        <h1 class="intro-text">Click to Open My World</h1>
+        <div class="road">
+          <div class="car">🏎️</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="home" class="page active">
+      <div class="content-wrapper">
+        <h1 id="home-title">Welcome to My World</h1>
+        <p class="quote" id="home-quote">"The journey of a thousand miles begins with a single step."</p>
+        <div class="nav-buttons">
+          <button class="nav-button" onclick="navigateTo('about')"><span class="icon">🏎️</span>About Myself</button>
+          <button class="nav-button" onclick="navigateTo('passion')"><span class="icon">🔧</span>Passion</button>
+          <button class="nav-button" onclick="navigateTo('family')"><span class="icon">👨‍👨‍👦</span>Family</button>
+          <button class="nav-button" onclick="navigateTo('journey')"><span class="icon">🛣️</span>Journey</button>
+          <button class="nav-button" onclick="navigateTo('future')"><span class="icon">⚡</span>Future Plan</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="about" class="page">
+      <div class="content-wrapper">
+        <span class="icon">🏎️</span>
+        <h2>About Myself</h2>
+        <p id="about-intro">Hi! I'm [Your Name], a [your age/grade/occupation]. I enjoy learning new things and exploring creative ideas.</p>
+        <!-- BAGUHIN DITO: MOE ABOUT SAYO -->
+        <p>This page shares some of my favorite memories and milestones that have shaped who I am today.</p>
+        <button class="back-button" onclick="navigateTo('home')">← Back to Home</button>
+      </div>
+    </div>
+
+    <div id="passion" class="page">
+      <div class="content-wrapper">
+        <span class="icon">🔧</span>
+        <h2>Passion</h2>
+        <!-- BAGUHIN DITO: Palitan ng iyong hilig at interes -->
+        <p id="passion-text">My greatest passion is [your passion—e.g., art, music, coding, sports].</p>
+        <!-- BAGUHIN DITO: Magdagdag ng mas maraming detalye tungkol sa iyong hilig -->
+        <p>I love how it allows me to express myself and connect with others.</p>
+        <p>It inspires me to keep improving and learning every day.</p>
+        <button class="back-button" onclick="navigateTo('home')">← Back to Home</button>
+      </div>
+    </div>
+    
+    <div id="family" class="page">
+      <div class="content-wrapper">
+        <span class="icon">👨‍👨‍👦</span>
+        <h2>Family</h2>
+        <!-- BAGUHIN DITO: Palitan ng iyong impormasyon tungkol sa pamilya -->
+        <p id="family-text">Family means everything to me. They are my biggest supporters and my source of strength.</p>
+        <!-- BAGUHIN DITO: Magdagdag ng mga kuwento at alaala tungkol sa pamilya -->
+        <p>I cherish every moment we spend together, from simple dinners to exciting trips.</p>
+        <button class="back-button" onclick="navigateTo('home')">← Back to Home</button>
+      </div>
+    </div>
+    
+    <div id="journey" class="page">
+      <div class="content-wrapper">
+        <span class="icon">🛣️</span>
+        <h2>Journey</h2>
+        <!-- BAGUHIN DITO: Palitan ng iyong kwento tungkol sa iyong buhay at paglalakbay -->
+        <p id="journey-text">My journey so far has been full of lessons and growth.</p>
+        <!-- BAGUHIN DITO: Magdagdag ng mas maraming detalye tungkol sa iyong karanasan -->
+        <p>From my early school days to where I am now, I've learned that perseverance and kindness go a long way.</p>
+        <button class="back-button" onclick="navigateTo('home')">← Back to Home</button>
+      </div>
+    </div>
+    
+    <div id="future" class="page">
+      <div class="content-wrapper">
+        <span class="icon">⚡</span>
+        <h2>Future Plan</h2>
+        <!-- BAGUHIN DITO: Palitan ng iyong mga pangarap at layunin sa hinaharap -->
+        <p id="future-text">In the future, I hope to [your goal—e.g., become a software engineer, travel the world, start a business].</p>
+        <!-- BAGUHIN DITO: Magdagdag ng mas maraming detalye tungkol sa iyong mga aspirasyon -->
+        <p>I believe that with hard work and determination, I can turn my dreams into reality.</p>
+        <button class="back-button" onclick="navigateTo('home')">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#f8f9fa",
+      surface_color: "#ffffff",
+      text_color: "#2c3e50",
+      primary_button_color: "#3498db",
+      secondary_button_color: "#e74c3c",
+      font_family: "Georgia",
+      font_size: 16,
+      your_name: "[Your Name]",
+      your_details: "[your age/grade/occupation]",
+      your_passion: "[your passion—e.g., art, music, coding, sports]",
+      future_goal: "[your goal—e.g., become a software engineer, travel the world, start a business]",
+      home_quote: "The journey of a thousand miles begins with a single step.",
+      about_intro: "Hi! I'm [Your Name], a [your age/grade/occupation]. I enjoy learning new things and exploring creative ideas.",
+      passion_description: "I love how it allows me to express myself and connect with others.",
+      family_description: "Family means everything to me. They are my biggest supporters and my source of strength.",
+      journey_description: "My journey so far has been full of lessons and growth."
+    };
+
+    function navigateTo(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      document.getElementById('app-container').scrollTop = 0;
+    }
+
+    function startAnimation() {
+      const introScreen = document.getElementById('introScreen');
+      introScreen.style.pointerEvents = 'none';
+      introScreen.classList.add('playing');
+      
+      setTimeout(() => {
+        introScreen.style.opacity = '0';
+        introScreen.style.visibility = 'hidden';
+      }, 4000);
+    }
+
+    async function onConfigChange(config) {
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'serif';
+
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.getElementById('app-container').style.backgroundColor = config.background_color || defaultConfig.background_color;
+
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      document.querySelectorAll('h1').forEach(h => {
+        h.style.fontSize = `${fontSize * 3}px`;
+      });
+
+      document.querySelectorAll('h2').forEach(h => {
+        h.style.fontSize = `${fontSize * 2.25}px`;
+      });
+
+      document.querySelectorAll('p').forEach(p => {
+        p.style.fontSize = `${fontSize * 1.125}px`;
+      });
+
+      document.querySelectorAll('.quote').forEach(q => {
+        q.style.fontSize = `${fontSize * 1.375}px`;
+      });
+
+      document.querySelectorAll('.nav-button, .back-button').forEach(btn => {
+        btn.style.fontSize = `${fontSize * 1.125}px`;
+        btn.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      });
+
+      document.querySelectorAll('.nav-button').forEach(btn => {
+        btn.style.backgroundColor = config.primary_button_color || defaultConfig.primary_button_color;
+        btn.style.color = config.surface_color || defaultConfig.surface_color;
+      });
+
+      document.querySelectorAll('.back-button').forEach(btn => {
+        btn.style.backgroundColor = config.secondary_button_color || defaultConfig.secondary_button_color;
+        btn.style.color = config.surface_color || defaultConfig.surface_color;
+      });
+
+      const yourName = config.your_name || defaultConfig.your_name;
+      const yourDetails = config.your_details || defaultConfig.your_details;
+      const yourPassion = config.your_passion || defaultConfig.your_passion;
+      const futureGoal = config.future_goal || defaultConfig.future_goal;
+
+      document.getElementById('home-quote').textContent = `"${config.home_quote || defaultConfig.home_quote}"`;
+      document.getElementById('about-intro').textContent = (config.about_intro || defaultConfig.about_intro)
+        .replace('[Your Name]', yourName)
+        .replace('[your age/grade/occupation]', yourDetails);
+      document.getElementById('passion-text').textContent = `My greatest passion is ${yourPassion}.`;
+      document.getElementById('family-text').textContent = config.family_description || defaultConfig.family_description;
+      document.getElementById('journey-text').textContent = config.journey_description || defaultConfig.journey_description;
+      document.getElementById('future-text').textContent = `In the future, I hope to ${futureGoal}.`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_button_color || defaultConfig.primary_button_color,
+              set: (value) => {
+                config.primary_button_color = value;
+                window.elementSdk.setConfig({ primary_button_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_button_color || defaultConfig.secondary_button_color,
+              set: (value) => {
+                config.secondary_button_color = value;
+                window.elementSdk.setConfig({ secondary_button_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['your_name', config.your_name || defaultConfig.your_name],
+          ['your_details', config.your_details || defaultConfig.your_details],
+          ['your_passion', config.your_passion || defaultConfig.your_passion],
+          ['future_goal', config.future_goal || defaultConfig.future_goal],
+          ['home_quote', config.home_quote || defaultConfig.home_quote],
+          ['about_intro', config.about_intro || defaultConfig.about_intro],
+          ['passion_description', config.passion_description || defaultConfig.passion_description],
+          ['family_description', config.family_description || defaultConfig.family_description],
+          ['journey_description', config.journey_description || defaultConfig.journey_description]
+        ])
+      });
+
+      onConfigChange(window.elementSdk.config);
+    }
+  </script>
+ </body>
+</html>
